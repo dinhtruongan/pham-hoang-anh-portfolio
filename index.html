@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phạm Hoàng Anh | AI Software Engineer</title>
+  <meta name="description" content="Portfolio of Phạm Hoàng Anh — AI Software Engineer specializing in Intelligent Agent Systems (LangGraph, LangChain), Computer Vision, Document AI, and FastAPI backends." />
+  <meta property="og:title" content="Phạm Hoàng Anh — AI Software Engineer" />
+  <meta property="og:description" content="AI Agents (LangGraph/LangChain), Computer Vision (YOLO/PaddleOCR/ResNet), Explainable AI, and Scalable FastAPI Backends." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">PHA</span>
+        <span>Phạm Hoàng Anh</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
+        <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+        <li><a href="#skills" data-i18n="nav_skills">Tech Stack</a></li>
+        <li><a href="#education" data-i18n="nav_edu">Education</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch language">
+          <span id="lang-label">VI</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span id="theme-icon">☀</span>
+        </button>
+        <a href="assets/CV_AI_Software_Engineer_Pham_Hoang_Anh.pdf" download class="btn btn-primary btn-sm" data-i18n="nav_cv">
+          Download CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span data-i18n="hero_status">Open to AI Software Engineer Opportunities · Hanoi, VN</span>
+          </div>
+
+          <h1 class="hero-title">
+            Phạm <span class="gradient-text">Hoàng Anh</span>
+          </h1>
+
+          <div class="hero-role">
+            <span>AI Software Engineer</span>
+            <span>·</span>
+            <span>Agentic Systems &amp; Computer Vision</span>
+          </div>
+
+          <p class="hero-summary" data-i18n="hero_summary">
+            Computer and Information Science graduate from VNU University of Science with hands-on experience engineering multi-step LangGraph AI Agents, Document Understanding pipelines (YOLO, PaddleOCR), Explainable AI, and asynchronous FastAPI backends.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary" data-i18n="cta_projects">Explore Projects</a>
+            <a href="assets/CV_AI_Software_Engineer_Pham_Hoang_Anh.pdf" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="cta_view_cv">
+              View Original CV (PDF)
+            </a>
+          </div>
+
+          <div class="quick-meta">
+            <button type="button" class="meta-chip" data-copy="phamhoanganh_t67@hus.edu.vn" title="Click to copy email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>phamhoanganh_t67@hus.edu.vn</span>
+            </button>
+
+            <button type="button" class="meta-chip" data-copy="0354581068" title="Click to copy phone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>0354581068</span>
+            </button>
+
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Hanoi, Vietnam</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive LangGraph Profile Inspector -->
+        <aside class="agent-console" aria-label="Interactive AI Agent Profile Inspector">
+          <div class="console-header">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <span class="console-title">agent://hoanganh-profile-graph</span>
+            <span class="console-badge">LangGraph Ready</span>
+          </div>
+          <div class="console-body">
+            <div class="trace-bar" id="trace-bar">
+              <span class="trace-node active" data-step="0">[Intent Router]</span>
+              <span class="trace-arrow">→</span>
+              <span class="trace-node active" data-step="1">[CV Knowledge]</span>
+              <span class="trace-arrow">→</span>
+              <span class="trace-node active" data-step="2">[Synthesizer]</span>
+            </div>
+
+            <div class="console-output">
+              <div class="console-query-line" id="console-query">&gt; query("overview")</div>
+              <div class="console-answer" id="console-answer">
+                <strong>Phạm Hoàng Anh</strong> builds production-oriented AI systems bridging <strong>Agentic workflows</strong> (LangGraph, LangChain, FastAPI, HITL) and <strong>Computer Vision pipelines</strong> (YOLO, PaddleOCR, ResNet, Explainable AI). Previously <strong>AI Intern at Vin Smart Future</strong>.
+              </div>
+            </div>
+
+            <span class="prompt-label" data-i18n="console_inspect">Inspect profile nodes:</span>
+            <div class="prompt-chips">
+              <button type="button" class="prompt-chip active" data-prompt="overview">overview</button>
+              <button type="button" class="prompt-chip" data-prompt="agents">agent_concierge</button>
+              <button type="button" class="prompt-chip" data-prompt="vision">vision_&_ocr</button>
+              <button type="button" class="prompt-chip" data-prompt="internship">vin_smart_future</button>
+              <button type="button" class="prompt-chip" data-prompt="contact">hire_info</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- METRICS STRIP -->
+    <div class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-value">12<span>+</span></div>
+        <div class="metric-label" data-i18n="metric_1">Integrated Mini-Apps Orchestrated via LangGraph</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">4</div>
+        <div class="metric-label" data-i18n="metric_2">End-to-End AI Systems (Agents, OCR, XAI, Medical CV)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">3rd<span> Prize</span></div>
+        <div class="metric-label" data-i18n="metric_3">VNU-HUS University-Level Scientific Research (2025)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">VNU<span>-HUS</span></div>
+        <div class="metric-label" data-i18n="metric_4">B.Sc. Computer &amp; Information Science (2022 – 2026)</div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow" data-i18n="exp_eyebrow">Industry Experience</div>
+          <h2 class="section-title" data-i18n="exp_title">Professional Experience</h2>
+        </div>
+      </div>
+
+      <article class="timeline-card">
+        <div class="timeline-top">
+          <div>
+            <h3 class="company-name">Vin Smart Future</h3>
+            <div class="role-name">AI Intern</div>
+          </div>
+          <div class="timeline-meta">
+            <div>07/2026 – 10/2026</div>
+            <div class="timeline-location">Hanoi, Vietnam</div>
+          </div>
+        </div>
+
+        <ul class="bullet-list" id="exp-bullets">
+          <li>Contributed to the research and development of AI-powered applications and intelligent systems during a three-month internship.</li>
+          <li>Developed and evaluated AI Agent workflows for processing natural-language requests and executing multi-step tasks.</li>
+          <li>Worked with Python, LangChain, LangGraph, FastAPI, and REST APIs to connect AI models with backend services and application workflows.</li>
+          <li>Tested agent behavior, analyzed failure cases, and improved workflow reliability, response quality, and task execution.</li>
+          <li>Collaborated with team members to integrate AI capabilities into practical product workflows and evaluate system performance.</li>
+        </ul>
+
+        <div class="tag-row">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">LangGraph</span>
+          <span class="tech-tag">LangChain</span>
+          <span class="tech-tag">FastAPI</span>
+          <span class="tech-tag">REST APIs</span>
+          <span class="tech-tag">Agent Evaluation</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow" data-i18n="proj_eyebrow">Engineering Portfolio</div>
+          <h2 class="section-title" data-i18n="proj_title">Featured AI Systems &amp; Research</h2>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter projects by domain">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">All (4)</button>
+          <button type="button" class="filter-btn" data-filter="agent">AI Agents</button>
+          <button type="button" class="filter-btn" data-filter="cv">Computer Vision &amp; OCR</button>
+          <button type="button" class="filter-btn" data-filter="xai">XAI &amp; Medical Imaging</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card" data-category="agent">
+          <div>
+            <div class="project-top">
+              <span class="domain-badge agent">Agentic AI · Orchestration</span>
+              <span class="project-date">06/2026 – Present</span>
+            </div>
+            <h3 class="project-title">AI Agent Concierge for Super App</h3>
+
+            <div class="arch-flow" aria-label="System Architecture Pipeline">
+              <span class="arch-step">NL Intent</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">LangGraph Router</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">OpenAPI Catalog</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">HITL Auth</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">12 Mini-Apps</span>
+            </div>
+
+            <ul class="bullet-list" data-proj="concierge">
+              <li>Engineered a catalog-driven AI Agent using LangGraph and LangChain to orchestrate complex user intents across 12 integrated mini-apps.</li>
+              <li>Designed dynamic routing mechanisms to map natural-language requests to appropriate API endpoints using centralized OpenAPI specifications.</li>
+              <li>Implemented stateful workflows with Human-in-the-Loop (HITL) authorization mechanisms for secure execution of sensitive transactions.</li>
+              <li>Developed asynchronous REST APIs using FastAPI and SQLAlchemy to manage agent checkpoints, chat history, and system orchestration.</li>
+              <li>Designed a decoupled architecture separating agent logic from service implementations for scalable mini-app onboarding.</li>
+            </ul>
+          </div>
+
+          <div class="tag-row">
+            <span class="tech-tag">LangGraph</span>
+            <span class="tech-tag">LangChain</span>
+            <span class="tech-tag">FastAPI</span>
+            <span class="tech-tag">SQLAlchemy</span>
+            <span class="tech-tag">OpenAPI</span>
+            <span class="tech-tag">Human-in-the-Loop</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card" data-category="cv">
+          <div>
+            <div class="project-top">
+              <span class="domain-badge cv">Document AI · Layout Analysis</span>
+              <span class="project-date">04/2026 – Present</span>
+            </div>
+            <h3 class="project-title">Intelligent Document Digitization System</h3>
+
+            <div class="arch-flow" aria-label="System Architecture Pipeline">
+              <span class="arch-step">Doc Image</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">YOLO + PicoDet</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">PaddleOCR</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">Layout Reconstruction</span>
+            </div>
+
+            <ul class="bullet-list" data-proj="docai">
+              <li>Researched document layout analysis techniques for intelligent text and structural information extraction.</li>
+              <li>Integrated YOLO-based models for detecting structural objects within document images.</li>
+              <li>Utilized the PaddlePaddle ecosystem, including PaddleOCR and PicoDet, for text recognition and document element detection.</li>
+              <li>Reconstructed document layouts from images to preserve complex formatting and improve digitization quality.</li>
+            </ul>
+          </div>
+
+          <div class="tag-row">
+            <span class="tech-tag">YOLO</span>
+            <span class="tech-tag">PaddleOCR</span>
+            <span class="tech-tag">PicoDet</span>
+            <span class="tech-tag">PaddlePaddle</span>
+            <span class="tech-tag">Layout Reconstruction</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card" data-category="xai cv">
+          <div>
+            <div class="project-top">
+              <span class="domain-badge xai">Explainable AI (XAI)</span>
+              <span class="project-date">12/2025 – 03/2026</span>
+            </div>
+            <h3 class="project-title">Image Classification Focal Region Locator</h3>
+
+            <div class="arch-flow" aria-label="System Architecture Pipeline">
+              <span class="arch-step">Input Image</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">Feature &amp; Attention</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">Focal Locator</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">Visual Explanation</span>
+            </div>
+
+            <ul class="bullet-list" data-proj="xai">
+              <li>Developed an Explainable AI (XAI) pipeline to identify critical regions contributing to image classification decisions.</li>
+              <li>Extracted structural image features and generated visual annotations for important regions.</li>
+              <li>Evaluated classification results by analyzing the importance of structural features and model attention.</li>
+              <li>Improved model interpretability through human-readable visual explanations of prediction behavior.</li>
+            </ul>
+          </div>
+
+          <div class="tag-row">
+            <span class="tech-tag">Explainable AI</span>
+            <span class="tech-tag">Computer Vision</span>
+            <span class="tech-tag">Model Attention</span>
+            <span class="tech-tag">Feature Extraction</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card" data-category="xai cv">
+          <div>
+            <div class="project-top">
+              <span class="domain-badge xai">Medical CV · Deep Learning</span>
+              <span class="project-date">03/2024 – 05/2025</span>
+            </div>
+            <h3 class="project-title">Pneumonia Detection CNN</h3>
+
+            <div class="arch-flow" aria-label="System Architecture Pipeline">
+              <span class="arch-step">Chest X-Ray</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">Augmentation</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">ResNet CNN</span>
+              <span class="arch-sep">→</span>
+              <span class="arch-step">Focal Heatmap</span>
+            </div>
+
+            <ul class="bullet-list" data-proj="pneumonia">
+              <li>Developed a Convolutional Neural Network based on ResNet architecture for pneumonia classification from chest X-ray images.</li>
+              <li>Applied image preprocessing and data augmentation techniques to improve model generalization and diagnostic performance.</li>
+              <li>Generated focal-region visualizations to identify and interpret image areas influencing model predictions.</li>
+              <li>Tuned model parameters and evaluated performance using accuracy, recall, and classification metrics.</li>
+            </ul>
+          </div>
+
+          <div class="tag-row">
+            <span class="tech-tag">ResNet</span>
+            <span class="tech-tag">CNN</span>
+            <span class="tech-tag">Deep Learning</span>
+            <span class="tech-tag">Medical Imaging</span>
+            <span class="tech-tag">Data Augmentation</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow" data-i18n="skills_eyebrow">Capabilities</div>
+          <h2 class="section-title" data-i18n="skills_title">Technical Stack</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-header">
+            <div class="skill-icon">⚡</div>
+            <h3 class="skill-group-title">AI Agent &amp; Backend Engineering</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">LangGraph</span>
+            <span class="skill-pill">LangChain</span>
+            <span class="skill-pill">FastAPI</span>
+            <span class="skill-pill">REST API</span>
+            <span class="skill-pill">SQLAlchemy</span>
+            <span class="skill-pill">OpenAPI Routing</span>
+            <span class="skill-pill">Human-in-the-Loop (HITL)</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-header">
+            <div class="skill-icon">👁</div>
+            <h3 class="skill-group-title">AI, Machine Learning &amp; Computer Vision</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Computer Vision</span>
+            <span class="skill-pill">Deep Learning</span>
+            <span class="skill-pill">CNN</span>
+            <span class="skill-pill">ResNet</span>
+            <span class="skill-pill">YOLO</span>
+            <span class="skill-pill">PaddleOCR</span>
+            <span class="skill-pill">PicoDet</span>
+            <span class="skill-pill">PaddlePaddle</span>
+            <span class="skill-pill">Explainable AI (XAI)</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-header">
+            <div class="skill-icon">{ }</div>
+            <h3 class="skill-group-title">Programming Languages</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">PHP</span>
+            <span class="skill-pill">HTML / CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-header">
+            <div class="skill-icon">⚙</div>
+            <h3 class="skill-group-title">Frameworks &amp; Developer Tools</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">Git</span>
+            <span class="skill-pill">Vue.js</span>
+            <span class="skill-pill">Pinia</span>
+            <span class="skill-pill">Jupyter</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & AWARDS -->
+    <section id="education">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow" data-i18n="edu_eyebrow">Academic Background</div>
+          <h2 class="section-title" data-i18n="edu_title">Education &amp; Honors</h2>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="project-date" style="margin-bottom: 8px;">2022 – 2026 · Hanoi, Vietnam</div>
+          <h3 class="edu-school">VNU University of Science (Đại học Khoa học Tự nhiên)</h3>
+          <p class="edu-sub" data-i18n="edu_major">Bachelor of Computer and Information Science</p>
+          <div class="edu-badges">
+            <span class="edu-badge">GPA: 3.0 / 4.0</span>
+            <span class="edu-badge">Computer Vision &amp; Intelligent Agents</span>
+          </div>
+        </div>
+
+        <div class="award-card">
+          <div class="award-item">
+            <div class="award-icon">★</div>
+            <div>
+              <div class="award-title" data-i18n="award_1_title">Third Prize — University-Level Scientific Research</div>
+              <div class="award-desc">VNU University of Science (2025)</div>
+            </div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">✓</div>
+            <div>
+              <div class="award-title">VNU-EPT B1 English Proficiency</div>
+              <div class="award-desc" data-i18n="award_2_desc">Certified Academic &amp; Technical English</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <div class="section-eyebrow" data-i18n="contact_eyebrow">Get In Touch</div>
+          <h2 class="section-title" style="margin-bottom: 8px;" data-i18n="contact_title">Let's Build Intelligent AI Products</h2>
+          <p style="color: var(--text-secondary); max-width: 520px;" data-i18n="contact_desc">
+            Available for AI Software Engineer, Agentic Backend, and Computer Vision roles in Hanoi or remote.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:phamhoanganh_t67@hus.edu.vn" class="btn btn-primary">
+            phamhoanganh_t67@hus.edu.vn
+          </a>
+          <a href="tel:+84354581068" class="btn btn-secondary">
+            +84 354 581 068
+          </a>
+          <a href="assets/CV_AI_Software_Engineer_Pham_Hoang_Anh.pdf" download class="btn btn-secondary" data-i18n="nav_cv">
+            Download CV
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Phạm Hoàng Anh · AI Software Engineer</span>
+      <span style="font-family: var(--font-mono);">Hanoi, Vietnam · phamhoanganh_t67@hus.edu.vn</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
